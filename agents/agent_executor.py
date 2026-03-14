@@ -76,7 +76,7 @@ class ResearchSupervisorAgent:
         self.agent_id = card.id
         self.system_prompt = card.system_prompt
         self.prompts = prompts or {self.agent_id: {"system_prompt": self.system_prompt}}
-        self.llm = ChatOllama(model="llama3.1:8b", temperature=0)
+        self.llm = ChatOllama(model="llama3.2:3b", temperature=0)
 
         # Register tools once globally
         discover_and_register_tools()

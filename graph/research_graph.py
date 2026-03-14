@@ -95,11 +95,27 @@ class ResearchGraph:
             logger.info("✅ Execution plan already exists. Resuming workflow by skipping planner.")
             return {}
         logger.info("📋 Supervisor is creating the execution plan for a new workflow...")
+
         analysis_result = self.supervisor.run(state)
-        parsed = json.loads(analysis_result) if isinstance(analysis_result, str) else analysis_result
+
+        try:
+            parsed = json.loads(analysis_result) if isinstance(analysis_result, str) else analysis_result
+        except:
+            parsed = {}
+
         agent_queue = parsed.get("required_agents", [])
+
+        # 🔴 MAIN FIX
+        if not agent_queue:
+            logger.warning("⚠️ Supervisor failed. Using default agent.")
+            agent_queue = ["test_case_agent"]
+
         logger.info(f"Plan created. Agent queue: {agent_queue}")
-        return {"analysis_result": parsed, "agent_queue": agent_queue.copy()}
+
+        return {
+            "analysis_result": parsed,
+            "agent_queue": agent_queue
+        }
 
     def _supervisor_review_node(self, state: ResearchState) -> ResearchState:
         last_agent = state.get("last_completed_agent")

@@ -33,7 +33,7 @@ from config.config_paths import VECTOR_STORE_BASE_DIR
 warnings.filterwarnings("ignore", message=".*resume_download*", category=FutureWarning)
 import fitz  
 from pathlib import Path
-from langchain.schema import Document
+from langchain_core.documents import Document
 from io import BytesIO
 from tools.registry import register_tool
 from typing import Dict, Any, Optional
@@ -257,7 +257,7 @@ def query_rag_store(brief: str, vector_store_path: str = "", prompts: Dict[str, 
         
         prompt = prompt_text.format(context=final_context, query=query)
         
-        llm = Ollama(model="gemma3:12b")
+        llm = Ollama(model="llama3.2:3b")
         response = llm.invoke(prompt)
 
         return {

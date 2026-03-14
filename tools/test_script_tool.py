@@ -24,7 +24,7 @@ from tools.registry import register_tool
 from typing import Dict, Any, Optional
 import re
 from langchain_community.llms.ollama import Ollama
-from langchain.callbacks.base import BaseCallbackHandler
+from langchain_core.callbacks import BaseCallbackHandler
 
 class StreamingCallbackHandler(BaseCallbackHandler):
     def __init__(self):
@@ -77,7 +77,7 @@ def generate_test_script(text_input: str, prompts: Dict[str, str] = None, retrie
         # --- END: Structured Context Building ---
         
         streaming_handler = StreamingCallbackHandler()
-        llm = Ollama(model="gemma3:12b", callbacks=[streaming_handler])
+        llm = Ollama(model="llama3.2:3b", callbacks=[streaming_handler])
         
         response = llm.invoke(prompt)
         

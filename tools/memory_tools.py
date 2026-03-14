@@ -30,7 +30,7 @@ import numpy as np
 from langchain_core.tools import tool
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain.schema import Document
+from langchain_core.documents import Document
 from config.config_paths import MEMORIES_DIR
 from config.memory_config import METADATA_KEYS
 from tools.registry import register_tool
